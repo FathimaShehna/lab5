@@ -1,23 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+
+import {Link, useNavigate} from "react-router-dom";
 
 function App() {
+  
+  const navigate = useNavigate();
+
+  function goToUserPage(){
+    navigate('/student/Riya')
+  } 
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px" }}>
+      <h1>Student List</h1>
+
+      <ul>
+        <li>
+          <Link to="/student/Alexa">Alexa</Link>
+        </li>
+
+        <li>
+          <Link to="/student/John">John</Link>
+        </li>
+
+        <li>
+          <Link to="/student/Emma">Emma</Link>
+        </li>
+      </ul>
+
+      <button onClick={goToUserPage}>
+        Go to Default Student
+      </button>
     </div>
   );
 }
